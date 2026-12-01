@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>JMusicBot</Name>
+  <Repository>ghcr.io/arif-banai/musicbot:latest</Repository>
+  <Registry>https://github.com/arif-banai/MusicBot/pkgs/container/musicbot</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/arif-banai/MusicBot/issues</Support>
+  <Project>https://arif-banai.github.io/MusicBot/</Project>
+  <ReadMe>https://arif-banai.github.io/MusicBot/setup/unraid/</ReadMe>
+  <Overview>JMusicBot is a self-hosted Discord music bot. It plays YouTube, SoundCloud, Bandcamp, Twitch and more in your voice channels, with slash commands, a now-playing panel with buttons, saved playlists and a DJ role. This is the maintained fork (arif-banai/MusicBot) of the original jagrosh JMusicBot.
+
+Before you install: create a bot in the Discord Developer Portal, turn on Message Content Intent, copy its token, and copy your own Discord user ID. Put both in the fields below, apply, then invite the bot to your server.
+
+The bot writes config.txt with the default settings to the appdata folder on its first start. Your token and owner ID stay in the template and aren't written to it. Edit config.txt for other settings, or add a variable named CONFIG_FORCE_ followed by the setting name with _ for each dot (for example CONFIG_FORCE_commands_prefix).
+
+Setup guide: https://arif-banai.github.io/MusicBot/setup/unraid/</Overview>
+  <Category>MediaApp:Music Network:Other</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/arif-banai/unraid-templates/main/jmusicbot.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/arif-banai/unraid-templates/main/images/jmusicbot.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>A Discord bot token and your Discord user ID. See https://arif-banai.github.io/MusicBot/setup/bot-token/</Requires>
+  <Config Name="Bot token" Target="DISCORD_TOKEN" Default="" Mode="" Description="Your Discord bot token, from the Developer Portal (Bot, then Reset Token). Leave empty if it's already in config.txt." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Owner user ID" Target="DISCORD_OWNER" Default="" Mode="" Description="Your Discord user ID (a 17 to 19 digit number). Makes you the bot owner. Leave empty if it's already in config.txt." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Appdata" Target="/musicbot" Default="/mnt/user/appdata/jmusicbot" Mode="rw" Description="Where the bot keeps config.txt, playlists and server settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/jmusicbot</Config>
+  <Config Name="Java options" Target="JAVA_OPTS" Default="" Mode="" Description="Optional. Replaces the default Java flags (-XX:+UseZGC -XX:+AlwaysPreTouch). To cap memory: -Xms256m -Xmx512m -XX:+UseZGC -XX:+AlwaysPreTouch" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Command prefix" Target="CONFIG_FORCE_commands_prefix" Default="" Mode="" Description="Optional. Overrides commands.prefix from config.txt. Any setting works this way: add a variable named CONFIG_FORCE_ plus the setting name, with _ for each dot." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
