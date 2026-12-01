@@ -6,8 +6,8 @@ Unraid Community Applications templates by arif-banai.
 |---|---|---|
 | [JMusicBot](jmusicbot.xml) | `ghcr.io/arif-banai/musicbot` | [Run on Unraid](https://arif-banai.github.io/MusicBot/setup/unraid/) |
 
-The JMusicBot template sets the bot token and owner from the template fields. That needs a JMusicBot image newer
-than 0.9.0. The template uses the `latest` tag, which is the newest release.
+The JMusicBot template sets the bot token and owner from the template fields. That needs JMusicBot 0.10.0 or
+newer. The template uses the `latest` tag, which is the newest release.
 
 ## Install
 
